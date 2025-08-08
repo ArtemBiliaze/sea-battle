@@ -4,68 +4,129 @@
 
 .grid-container {
   display: grid;
-  width: 400px;
-  height: 400px;
-  outline: 2px solid black;
+  position: relative;
+  width: 440px;
+  height: 440px;
+  border-right: 2px solid black;
+  border-bottom: 2px solid black;
   margin: auto;
-  grid-template-columns: repeat(10, 40px);
-  grid-template-rows: repeat(10, 40px);
-}
-.grid-child {
-  outline: 2px solid black;
-  margin: 3px;
-}
-.grid-child:nth-child(1) {
-  grid-column: 1 / span 2;
-  background-color: rgb(128, 0, 128);
-}
-.grid-child:nth-child(2) {
-  grid-column: 4;
-  grid-row: 1 / span 3;
-  background-color: rgb(0, 255, 2);
+  grid-template-columns: repeat(11, 40px);
+  grid-template-rows: repeat(11, 40px);
+  grid-auto-rows: 40px;
+  grid-auto-columns: 40px;
+  grid-template-areas:
+    ". . . . . . . . . . ."
+    ". a a . b . . c c c c"
+    ". . . . b . . . . . . "
+    ". d . . b . e e e . f "
+    ". d . . . . . . . . f "
+    ". d . . . . . . . . . "
+    ". d . . . . h . . . i "
+    ". . . . . . h . . . i "
+    ". g g . . . . . . . i "
+    ". . . . . . . . . . . "
+    ". . . . . j j j j j j";
+  background-image: linear-gradient(to right, rgb(0, 0, 0) 2px, transparent 2px),
+    linear-gradient(to bottom, rgb(0, 0, 0) 2px, transparent 2px);
+  background-size: 40px 40px;
 }
 
+.grid-container::before {
+  content: "";
+  grid-column: 1 / span 1;
+  grid-row: 1 / span 1;
+  background-color: black;
+}
+
+.grid-child1,
+.grid-child2 {
+  display: grid;
+  position: absolute;
+  font-weight: bold;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.grid-child1 {
+  left: 25px;
+  top: 13px;
+  justify-items: center;
+  width: 440px;
+  letter-spacing: 12.5px;
+}
+
+.grid-child2 {
+  left: 15px;
+  top: 40px;
+  width: 40px;
+  height: 440px;
+  word-spacing: 20px;
+  line-height: 40px;
+}
+
+.grid-child {
+  outline: 2px solid black;
+  margin: 5px;
+}
 .grid-child:nth-child(3) {
-  grid-column: 7 / span 4;
-  background-color: rgb(1, 0, 255);
+  grid-area: a;
+  background-color: rgb(128, 0, 128);
 }
 
 .grid-child:nth-child(4) {
-  grid-column: 1;
-  grid-row: 3 / span 4;
-  background-color: rgb(1, 0, 255);
+  grid-area: b;
+  background-color: rgb(0, 255, 2);
 }
 
 .grid-child:nth-child(5) {
-  grid-column: 6 / span 3;
-  grid-row: 3;
-  background-color: rgb(0, 255, 2);
+  grid-area: c;
+  background-color: rgb(1, 0, 255);
 }
 
 .grid-child:nth-child(6) {
-  grid-column: 10;
-  grid-row: 3 / span 2;
-  background-color: rgb(128, 0, 128);
+  grid-area: d;
+  background-color: rgb(1, 0, 255);
 }
 
 .grid-child:nth-child(7) {
-  grid-column: 1 / span 2;
-  grid-row: 8;
-  background-color: rgb(128, 0, 128);
+  grid-area: e;
+  background-color: rgb(0, 255, 2);
 }
 
 .grid-child:nth-child(8) {
-  grid-column: 6;
-  grid-row: 6 / span 2;
+  grid-area: f;
   background-color: rgb(128, 0, 128);
 }
+
 .grid-child:nth-child(9) {
-  grid-column: 10;
-  grid-row: 6 / span 3;
+  grid-area: g;
+  background-color: rgb(128, 0, 128);
+}
+
+.grid-child:nth-child(10) {
+  grid-area: h;
+  background-color: rgb(128, 0, 128);
+}
+.grid-child:nth-child(11) {
+  grid-area: i;
   background-color: rgb(0, 255, 2);
 }
-.grid-child:nth-child(10) {
-  grid-column: 5 / span 6;
-  grid-row: 10;
+.grid-child:nth-child(12) {
+  grid-area: j;
   background-color: rgb(255, 0, 0);
+}
+
+.grid-child:nth-child(3),
+.grid-child:nth-child(4),
+.grid-child:nth-child(6),
+.grid-child:nth-child(7),
+.grid-child:nth-child(9),
+.grid-child:nth-child(10) {
+  margin-right: 3px;
+  margin-bottom: 3px;
+}
+
+.grid-child:nth-child(5),
+.grid-child:nth-child(8),
+.grid-child:nth-child(11) {
+  margin-bottom: 3px;
 }
